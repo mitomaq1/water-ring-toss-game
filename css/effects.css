@@ -1,0 +1,314 @@
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.2));
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    animation: bubbleRise 3s ease-in-out infinite;
+}
+
+@keyframes bubbleRise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+.water-jet-effect {
+    position: absolute;
+    width: 40px;
+    height: 80px;
+    background: linear-gradient(to top, 
+        rgba(0, 191, 255, 0.6) 0%, 
+        rgba(0, 191, 255, 0.2) 50%,
+        transparent 100%);
+    border-radius: 50% 50% 0 0;
+    pointer-events: none;
+    animation: jetPulse 0.5s ease-in-out infinite alternate;
+    z-index: 5;
+}
+
+@keyframes jetPulse {
+    0% { 
+        opacity: 0.6; 
+        transform: scaleY(0.8); 
+    }
+    100% { 
+        opacity: 1; 
+        transform: scaleY(1.2); 
+    }
+}
+
+.ring-glow {
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+}
+
+.score-animation {
+    animation: scorePopup 1s ease-out;
+}
+
+@keyframes scorePopup {
+    0% { 
+        transform: scale(1); 
+        color: #00FF00;
+    }
+    50% { 
+        transform: scale(1.2); 
+        color: #FFFF00;
+    }
+    100% { 
+        transform: scale(1); 
+        color: #00FF00;
+    }
+}
+
+.level-complete {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 255, 0, 0.9);
+    color: white;
+    padding: 20px 40px;
+    border-radius: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    animation: levelCompleteAnim 2s ease-in-out;
+    pointer-events: none;
+    z-index: 100;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes levelCompleteAnim {
+    0% { 
+        opacity: 0; 
+        transform: translate(-50%, -50%) scale(0.5); 
+    }
+    50% { 
+        opacity: 1; 
+        transform: translate(-50%, -50%) scale(1.1); 
+    }
+    100% { 
+        opacity: 0; 
+        transform: translate(-50%, -50%) scale(1); 
+    }
+}
+
+.game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 0, 0, 0.9);
+    color: white;
+    padding: 20px 40px;
+    border-radius: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    animation: gameOverAnim 2s ease-in-out;
+    pointer-events: none;
+    z-index: 100;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes gameOverAnim {
+    0% { 
+        opacity: 0; 
+        transform: translate(-50%, -50%) scale(0.5) rotate(-10deg); 
+    }
+    50% { 
+        opacity: 1; 
+        transform: translate(-50%, -50%) scale(1.1) rotate(5deg); 
+    }
+    100% { 
+        opacity: 0; 
+        transform: translate(-50%, -50%) scale(1) rotate(0deg); 
+    }
+}
+
+.start-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: 'Courier New', monospace;
+    z-index: 50;
+}
+
+.start-screen h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #00FF00;
+    text-shadow: 0 0 10px #00FF00;
+}
+
+.start-screen p {
+    font-size: 16px;
+    margin: 10px 0;
+    text-align: center;
+    max-width: 80%;
+}
+
+.pause-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: 'Courier New', monospace;
+    z-index: 50;
+}
+
+.pause-screen h2 {
+    font-size: 32px;
+    color: #FFFF00;
+    text-shadow: 0 0 10px #FFFF00;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        opacity: 1; 
+        transform: scale(1); 
+    }
+    50% { 
+        opacity: 0.7; 
+        transform: scale(1.05); 
+    }
+}
+
+.water-splash {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(135, 206, 235, 0.8) 0%, transparent 70%);
+    pointer-events: none;
+    animation: splash 0.6s ease-out forwards;
+    z-index: 15;
+}
+
+@keyframes splash {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+.ring-scored {
+    animation: ringScored 1s ease-out forwards;
+}
+
+@keyframes ringScored {
+    0% {
+        filter: brightness(1) drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    }
+    50% {
+        filter: brightness(1.5) drop-shadow(0 0 20px rgba(255, 255, 0, 0.8));
+    }
+    100% {
+        filter: brightness(1) drop-shadow(0 0 10px rgba(0, 255, 0, 0.8));
+    }
+}
+
+.button-active {
+    animation: buttonActive 0.3s ease-out;
+}
+
+@keyframes buttonActive {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        transform: scale(0.9);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+}
+
+.power-low {
+    animation: powerWarning 1s ease-in-out infinite;
+}
+
+@keyframes powerWarning {
+    0%, 100% {
+        color: #00FF00;
+        text-shadow: 0 0 5px #00FF00;
+    }
+    50% {
+        color: #FF0000;
+        text-shadow: 0 0 10px #FF0000;
+    }
+}
+
+/* Mobil uyumluluk için animasyon optimizasyonları */
+@media (max-width: 640px) {
+    .bubble {
+        animation-duration: 2s;
+    }
+    
+    .water-jet-effect {
+        width: 30px;
+        height: 60px;
+    }
+    
+    .level-complete, .game-over {
+        font-size: 20px;
+        padding: 15px 30px;
+    }
+    
+    .start-screen h2 {
+        font-size: 24px;
+    }
+    
+    .pause-screen h2 {
+        font-size: 28px;
+    }
+}
+
+/* Hareket azaltma */
+@media (prefers-reduced-motion: reduce) {
+    .bubble,
+    .water-jet-effect,
+    .score-animation,
+    .level-complete,
+    .game-over,
+    .pause-screen h2,
+    .water-splash,
+    .ring-scored,
+    .button-active,
+    .power-low {
+        animation: none;
+    }
+    
+    .water-overlay {
+        animation: none;
+    }
+}

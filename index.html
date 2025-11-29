@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Ring Toss - Retro Handheld Game</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/console.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</head>
+<body>
+    <div class="game-container">
+        <div class="console-casing">
+            <div class="screen-frame">
+                <canvas id="gameCanvas"></canvas>
+                <div class="water-overlay"></div>
+                <div class="ui-overlay">
+                    <div class="score-display">SCORE: <span id="score">0000</span></div>
+                    <div class="level-display">LEVEL: <span id="level">01</span></div>
+                    <div class="power-display">POWER: <span id="power">100</span>%</div>
+                </div>
+            </div>
+            
+            <div class="control-panel">
+                <button id="leftButton" class="control-button left-button">
+                    <span class="button-label">L</span>
+                    <div class="button-ripple"></div>
+                </button>
+                
+                <button id="rightButton" class="control-button right-button">
+                    <span class="button-label">R</span>
+                    <div class="button-ripple"></div>
+                </button>
+            </div>
+            
+            <div class="brand-label">WATER RING TOSS</div>
+            <div class="speaker-grille">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        
+        <div class="game-controls">
+            <button id="startButton" class="game-control-button start">START</button>
+            <button id="pauseButton" class="game-control-button pause">PAUSE</button>
+            <button id="resetButton" class="game-control-button reset">RESET</button>
+        </div>
+    </div>
+    
+    <script src="js/config/gameConfig.js"></script>
+    <script src="js/utils/vectors.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/engine/physics.js"></script>
+    <script src="js/objects/ring.js"></script>
+    <script src="js/objects/peg.js"></script>
+    <script src="js/objects/waterJet.js"></script>
+    <script src="js/objects/bubble.js"></script>
+    <script src="js/systems/input.js"></script>
+    <script src="js/systems/gameState.js"></script>
+    <script src="js/systems/scoreSystem.js"></script>
+    <script src="js/systems/effects.js"></script>
+    <script src="js/engine/renderer.js"></script>
+    <script src="js/engine/gameEngine.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
